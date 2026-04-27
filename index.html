@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoteSmart AI</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+body {font-family: Arial; margin:0; background:linear-gradient(120deg,#74ebd5,#ACB6E5);} 
+header {background:#2c3e50; color:white; padding:20px; text-align:center;}
+nav {background:#34495e; padding:10px; text-align:center;}
+nav a {color:white; margin:10px; text-decoration:none; font-weight:bold;}
+section {padding:20px;}
+.card {background:white; padding:20px; margin:15px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.2);} 
+h2 i {margin-right:8px; color:#3498db;}
+#chatbox {position:fixed; bottom:20px; right:20px; width:320px;}
+#messages {height:220px; overflow-y:auto; background:white; padding:10px; border-radius:10px;}
+input {width:70%; padding:8px; border-radius:5px; border:1px solid #ccc;}
+button {padding:8px; border:none; background:#3498db; color:white; border-radius:5px; cursor:pointer;}
+button:hover {background:#2980b9;}
+.lang-btn {position:absolute; top:20px; right:20px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VoteSmart AI 🇮🇳</h1>
+<p id="titleText">Learn Elections in Simple Way</p>
+<button class="lang-btn" onclick="toggleLang()">🌐 Hindi</button>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#steps">Steps</a>
+<a href="#timeline">Timeline</a>
+<a href="#quiz">Quiz</a>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2><i class="fa fa-info-circle"></i> What is Election?</h2>
+<p id="homeText">An election is a process where citizens vote to choose their leaders.</p>
+
+<!-- ADD IMAGE HERE -->
+<img src="assets/vote.jpg" width="100%" style="border-radius:10px; margin-top:10px;">
+</div>
+</section>
+
+<section id="steps">
+<div class="card">
+<h2><i class="fa fa-list"></i> Election Steps</h2>
+<ul>
+<li>1. Voter Registration</li>
+<li>2. Campaigning</li>
+<li>3. Voting</li>
+<li>4. Counting Votes</li>
+<li>5. Result Declaration</li>
+</ul>
+</div>
+</section>
+
+<section id="timeline">
+<div class="card">
+<h2><i class="fa fa-clock"></i> Election Timeline</h2>
+<p>Registration → Campaign → Voting Day → Counting → Results</p>
+</div>
+</section>
+
+<section id="quiz">
+<div class="card">
+<h2><i class="fa fa-question-circle"></i> Quick Quiz</h2>
+<p>Who can vote in India?</p>
+<button onclick="checkAnswer('a')">A. Anyone</button>
+<button onclick="checkAnswer('b')">B. 18+ Citizens</button>
+<button onclick="checkAnswer('c')">C. Only politicians</button>
+<p id="quizResult"></p>
+</div>
+</section>
+
+<div id="chatbox">
+<div id="messages"></div>
+<input type="text" id="userInput" placeholder="Ask something...">
+<button onclick="sendMessage()"><i class="fa fa-paper-plane"></i></button>
+<button onclick="startVoice()"><i class="fa fa-microphone"></i></button>
+</div>
+
+<script>
+let hindi = false;
+
+function toggleLang(){
+hindi = !hindi;
+document.getElementById("titleText").innerText = hindi ? "सरल तरीके से चुनाव सीखें" : "Learn Elections in Simple Way";
+document.getElementById("homeText").innerText = hindi ? "चुनाव एक प्रक्रिया है जिसमें नागरिक अपने नेताओं को चुनते हैं।" : "An election is a process where citizens vote to choose their leaders.";
+}
+
+function sendMessage(){
+let input = document.getElementById("userInput").value;
+let messages = document.getElementById("messages");
+
+messages.innerHTML += `<p><b>You:</b> ${input}</p>`;
+
+let reply = "";
+input = input.toLowerCase();
+
+if(input.includes("vote")) reply = "You can vote at your nearest polling booth using your voter ID.";
+else if(input.includes("id")) reply = "Voter ID is required to participate in elections.";
+else if(input.includes("process")) reply = "Registration → Campaign → Vote → Counting → Result";
+else if(input.includes("who can vote")) reply = "All Indian citizens aged 18 and above can vote.";
+else reply = "Try asking: How to vote? What is voter ID?";
+
+messages.innerHTML += `<p><b>Bot:</b> ${reply}</p>`;
+
+document.getElementById("userInput").value = "";
+messages.scrollTop = messages.scrollHeight;
+}
+
+function checkAnswer(ans){
+let result = document.getElementById("quizResult");
+if(ans==='b') result.innerText = "✅ Correct!";
+else result.innerText = "❌ Wrong answer";
+}
+
+function startVoice(){
+let recognition = new(window.SpeechRecognition || window.webkitSpeechRecognition)();
+recognition.onresult = function(event){
+document.getElementById("userInput").value = event.results[0][0].transcript;
+sendMessage();
+};
+recognition.start();
+}
+</script>
+
+</body>
+</html>
